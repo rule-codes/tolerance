@@ -60,5 +60,21 @@ extension `Tolerance Boundary Tests` {
             #expect(try Tolerance<Double>(relative: 3).contains(max, -max))
             #expect(!(try Tolerance<Double>(relative: 1).contains(max, -max)))
         }
+
+        @Test
+        func `closeness need not be transitive`() throws {
+            let allowance = try Tolerance<Double>(absolute: 1)
+            #expect(allowance.contains(0, 1))
+            #expect(allowance.contains(1, 2))
+            #expect(!allowance.contains(0, 2))
+        }
+
+        @Test
+        func `overflow does not turn distinct values into matches`() throws {
+            let huge = Double.greatestFiniteMagnitude
+            #expect(!(try Tolerance<Double>(absolute: huge, relative: 0.5).contains(huge, -huge)))
+            #expect(try Tolerance<Double>(relative: 2).contains(huge, -huge))
+            #expect(try Tolerance<Double>(absolute: .leastNonzeroMagnitude).contains(0, .leastNonzeroMagnitude))
+        }
     }
 }
