@@ -4,6 +4,14 @@ Use this package when you need to decide whether two floating-point values are c
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/tolerance", branch: "main")`
+- `.product(name: "Tolerance", package: "tolerance")`
+- `.product(name: "Tolerance Test Support", package: "tolerance")`
+
 ## Products
 
 - `Tolerance` (library)
@@ -23,6 +31,10 @@ Class: atom.
 
 - `Tolerance` (struct)
 - `Tolerance.Error` (enum)
+
+### Tolerance_Test_Support
+
+- `Tolerance.Laws` (enum)
 
 ## Laws
 
