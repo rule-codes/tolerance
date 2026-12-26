@@ -2,7 +2,6 @@ public import Tolerance
 
 extension Tolerance {
 
-    @frozen
     public enum Laws {}
 }
 
